@@ -52,7 +52,7 @@
 - 퍼즐 데이터(이름, 힌트 문구, 힌트 노출 시간)는 `PuzzleData` ScriptableObject로 관리한다.
 - 퍼즐 순서는 물리적 잠금(보상 아이템이 잠긴 공간 안에 있음)을 기본으로 하고, `PuzzleStep`의 활성화 플래그를 보조 안전장치로 쓴다.
 - 에디터 전용 "현재 퍼즐 강제 해결" 디버그 기능을 둔다.
-- 폴더 구조: 직접 작성한 것은 `Assets/_Project/` 아래(Scenes, Scripts, Data, Prefabs, Materials, Audio, Art), 외부 에셋은 `Assets/ThirdParty/`로 분리한다.
+- 폴더 구조: 직접 작성한 것은 `Assets/_Project/` 아래(Scenes, Scripts, Data, Prefabs, Materials, Audio, Art), 외부 에셋은 `Assets/Imports/`로 분리한다. (`.gitignore`로 Git에서 제외되어 있다)
 
 ## 물리 설정
 - `Fixed Timestep`: 미정 (프로젝트 구성 중 Quest Link 주사율에 맞춰 결정한다. 1/72 ~ 1/90)

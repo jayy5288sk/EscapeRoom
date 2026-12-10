@@ -55,11 +55,10 @@
 
 **방법:**
 1. Unity Hub에서 프로젝트를 **Unity 6000.3.9f1**로 연다. (URP, XRI 3.3.2, OpenXR 1.16.1, Starter Assets가 이미 들어 있다)
-2. `Assets/_Project/` 폴더와 하위 폴더를 만든다. 외부 에셋은 `Assets/ThirdParty/`에 둔다.
+2. `Assets/_Project/` 폴더와 하위 폴더를 만든다. 외부 에셋은 이미 있는 `Assets/Imports/`에 둔다.
    ```
    _Project/Scenes, Scripts/Core, Scripts/Interaction, Scripts/Puzzle,
    Scripts/Feedback, Scripts/UI, Data, Prefabs, Materials, Audio, Art
-   ThirdParty/
    ```
 
 **확인:** 프로젝트가 에러 없이 열리고, Console 창에 빨간 에러가 없다.
@@ -1409,7 +1408,7 @@ public class PuzzleDebugger : MonoBehaviour
 **목표:** 집을 수 있는 물건에 손을 가져가면 외곽선이 표시된다.
 
 **방법:**
-1. Asset Store의 무료 에셋 **"Quick Outline"** 을 `Assets/ThirdParty/`에 임포트한다.
+1. Asset Store의 무료 에셋 **"Quick Outline"** 을 `Assets/Imports/`에 임포트한다.
 2. 집을 수 있는 물건에 `Outline` 컴포넌트를 붙이고 꺼 둔다.
 3. `_Project/Scripts/Feedback/HoverHighlight.cs`
 ```csharp
@@ -1801,7 +1800,7 @@ public class CollisionSound : MonoBehaviour
 **목표:** 큐브 방이 연구실처럼 보인다.
 
 **방법:**
-1. 에셋을 `Assets/ThirdParty/`에 임포트한다.
+1. 에셋을 `Assets/Imports/`에 임포트한다.
 2. **교체 방식:** 기존 큐브 오브젝트의 `Mesh Renderer`만 끄고, 그 자식으로 실제 모델을 넣는다. 콜라이더와 스크립트는 그대로 두므로 **동작이 깨지지 않는다.**
 3. 모델 크기가 맞지 않으면 모델 쪽 Scale만 조정한다.
 4. 순서: 큰 것부터 (벽/바닥 텍스처 → 가구 → 퍼즐 장치 → 소품)
