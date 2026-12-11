@@ -4,8 +4,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Rigidbody))]
 public class ReturnItem : MonoBehaviour
 {
-    private Vector3 _startPosition;
-    private Quaternion _startRotation;
+    private Vector3 _startPosition; // 초기 물건 위치
+    private Quaternion _startRotation; // 초기 물건 회전값
     private Rigidbody _itemRb;
     private XRGrabInteractable _grabInteract;
 
@@ -14,6 +14,9 @@ public class ReturnItem : MonoBehaviour
         InitializeValues();
     }
 
+    /// <summary>
+    /// 물건을 제자리로 돌려놓는 함수
+    /// </summary>
     public void InPlace()
     {
         if (_grabInteract != null && _grabInteract.isSelected)
