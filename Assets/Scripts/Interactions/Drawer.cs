@@ -33,7 +33,7 @@ public class Drawer : MonoBehaviour
         _grabDistance = GetHandDepthToDrawer() - _openedDistance;
     }
 
-    private void ReleaseHandle()
+    private void ReleaseHandle(SelectEnterEventArgs args)
     {
         _handPosition = null;
     }
@@ -48,7 +48,23 @@ public class Drawer : MonoBehaviour
 
     private void MoveDrawer()
     {
+        float maxDrawDistance;
         
+        // 잠겼으면 덜컹거릴 정도의 거리, 열렸다면 열 수 있는 가용 거리만큼
+        if (_isLocked) 
+        {
+            maxDrawDistance = _drawerWiggleDistance;
+        }
+        else
+        {
+            maxDrawDistance = _maxDrawerOpenDistance;
+        }
+        
+        // 열 수 있는 거리 제한 
+        _openedDistance = Mathf.Clamp((GetHandDepthToDrawer() - _grabDistance), 0, maxDrawDistance); 
+        
+        // 서랍의 실질적인 이동
+        _drawerRb.MovePosition(_closedPosition + (transform.parent.forward * _openedDistance));
     }
     
     private void Initialize()
