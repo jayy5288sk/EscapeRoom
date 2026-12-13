@@ -107,7 +107,7 @@ public class Drawer : MonoBehaviour
     // 닫힌 서랍 위치
     private Vector3 GetClosedDrawerPosition()
     {
-        return _drawerParent.parent.TransformPoint(_closedDrawerLocalPosition);
+        return _drawerParent.TransformPoint(_closedDrawerLocalPosition);
     }
 
     private void CheckDrawerOpened()
