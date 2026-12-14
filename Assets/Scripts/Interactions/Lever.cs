@@ -37,7 +37,16 @@ public class Lever : MonoBehaviour
     private void OnEnable() => BindEvents();
 
     private void FixedUpdate()
-    {}
+    {
+        if (_handPosition != null)
+        {
+            MoveLever();
+        }
+        else
+        {
+            EaseLever();
+        }
+    }
     
     private void OnDisable()
     {
@@ -67,15 +76,61 @@ public class Lever : MonoBehaviour
     {
         _handPosition = null;
         
-        // TODO: 레버 회전에 따라 On/Off 위치로 회귀
+        if (GetLeverAngleRatio() >= TRIGGER_SET_JUDGE_RATIO)
+        {
+            _restRotValue = _triggerOnAngle;
+        }
+        else
+        {
+            _restRotValue = _triggerOffAngle;
+        }
     }
 
     private float GetHandRotationToLever()
     {
-        Vector3 axis = _leverParent.eulerAngles;
+        Vector3 axis = _leverParent.TransformDirection(_offLeverLocalRotation *
+                                                       _localLeverRotAxis); // 회전축
+        Vector3 zeroDirection = _leverParent.
+                                TransformDirection(_offLeverLocalRotation * 
+                                                   _localLeverRefDirection); // 0도 방향
+        Vector3 toHand = Vector3.ProjectOnPlane(_handPosition.position - 
+                                                transform.position, axis); // 손 방향
+
+        return Vector3.SignedAngle(zeroDirection, toHand, axis);
+    }
+
+    private void MoveLever()
+    {
+        float handAngle = GetHandRotationToLever();
         
+        if (!_isCalculated)
+        {
+            _grabRotDistance = handAngle - _currentRotValue;
+            _isCalculated = true;
+            return;
+        }
         
-        return float.MaxValue;
+        float targetAngle = Mathf.DeltaAngle(0f, handAngle - _grabRotDistance);
+        _currentRotValue = Mathf.Clamp(targetAngle, _triggerOffAngle, _triggerOnAngle);
+
+        _leverRb.MoveRotation(_offLeverLocalRotation * Quaternion.AngleAxis(_currentRotValue, _localLeverRotAxis));
+    }
+
+    private void EaseLever()
+    {
+        if (Mathf.Approximately(_currentRotValue, _restRotValue))
+        {
+            return;
+        }
+        
+        _currentRotValue = Mathf.MoveTowards(_currentRotValue, _restRotValue,
+                                            _returnSpeed * Time.deltaTime);
+    }
+    
+    private float GetLeverAngleRatio()
+    {
+        // 레버 각도에 따른 비율값을 반환, 레버에서 손 뗐을 때 어디로 위치할지 비교
+        return Mathf.InverseLerp(_triggerOffAngle, _triggerOnAngle, _currentRotValue);
     }
     
     private void Initialize()
