@@ -16,14 +16,14 @@ MonoBehaviour:
   - Default
   - Key
   - Props
+  - Key_Desk_D2
+  - Key_Desk_D3
+  - Key_Center_D2
+  - Key_Center_D3
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Key_North_D2
+  - Key_North_D3
+  - FuseKey
   - 
   - 
   - 
